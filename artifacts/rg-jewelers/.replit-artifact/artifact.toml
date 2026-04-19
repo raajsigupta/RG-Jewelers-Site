@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "RG Jewelers"
+version = "1.0.0"
+id = "artifacts/rg-jewelers"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20981
+
+[services.development]
+run = "pnpm --filter @workspace/rg-jewelers run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rg-jewelers", "run", "build" ]
+publicDir = "artifacts/rg-jewelers/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20981"
+BASE_PATH = "/"
