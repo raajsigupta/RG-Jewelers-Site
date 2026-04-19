@@ -34,7 +34,7 @@ export function Navbar() {
           </div>
         </Link>
 
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden lg:flex items-center space-x-7">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -46,7 +46,7 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="hidden md:flex">
+        <div className="hidden lg:flex">
           <a
             href="#trending"
             className="px-6 py-2 bg-primary text-primary-foreground text-sm font-medium tracking-wide uppercase hover:bg-primary/90 transition-all relative overflow-hidden group"
