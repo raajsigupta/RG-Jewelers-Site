@@ -1,5 +1,6 @@
 import Img1 from "@assets/Gemini_Generated_Image_8cti9z8cti9z8cti_1776602848456.png";
 import Img2 from "@assets/Gemini_Generated_Image_khbkzjkhbkzjkhbk_(1)_1776602848456.png";
+import Img3 from "@assets/Gemini_Generated_Image_5vecyc5vecyc5vec_1776603633549.png";
 
 const products = [
   {
@@ -18,31 +19,10 @@ const products = [
   },
   {
     id: 3,
-    name: "Eternity Diamond Bracelet",
-    price: "Contact for prices",
-    category: "Trending Now",
-    image: Img1,
-  },
-  {
-    id: 4,
-    name: "Anniversary Heart Pendant",
+    name: "Royal Sapphire Ring",
     price: "Contact for prices",
     category: "Gifting",
-    image: Img2,
-  },
-  {
-    id: 5,
-    name: "New Season Gold Keepsake",
-    price: "Contact for prices",
-    category: "What's New",
-    image: Img2,
-  },
-  {
-    id: 6,
-    name: "Wedding Day Diamond Bracelet",
-    price: "Contact for prices",
-    category: "Gifting",
-    image: Img1,
+    image: Img3,
   },
 ];
 
@@ -92,7 +72,7 @@ export function Products() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <div className="grid grid-cols-1 gap-10 max-w-3xl mx-auto">
                 {sectionProducts.map((product, productIndex) => (
                   <div key={product.id} className="group cursor-pointer">
                     <div className="relative overflow-hidden mb-6 bg-secondary/20 aspect-[16/11]">
@@ -100,7 +80,7 @@ export function Products() {
                         src={product.image} 
                         alt={product.name} 
                         className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                          product.image === Img2 ? "object-center" : productIndex === 0 ? "object-[55%_45%]" : "object-[45%_50%]"
+                          product.image === Img2 ? "object-center" : product.image === Img3 ? "object-[50%_45%]" : productIndex === 0 ? "object-[55%_45%]" : "object-[45%_50%]"
                         }`}
                       />
                       {section.eyebrow === "What's New" && (
